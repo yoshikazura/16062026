@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siapa yang kemarin bilang juspren</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/global.css" />
+  <link rel="stylesheet" href="assets/css/password.css" />
+  <link rel="stylesheet" href="assets/css/envelope.css" />
+  <link rel="stylesheet" href="assets/css/letter.css" />
+  <link rel="stylesheet" href="assets/css/question.css" />
+  <link rel="stylesheet" href="assets/css/success.css" />
+</head>
+
+<body>
+  <div class="page-shell">
+    <div class="bg-overlay"></div>
+    <div class="particle-layer"></div>
+    <div class="heart-rain"></div>
+
+    <main class="stage">
+
+      <!-- OPEN -->
+      <section class="section section-open active" id="section-open">
+        <div class="content-shell">
+          <div class="hero-copy">
+            <p class="meta">Untuk seseorang yang spesial ❤️</p>
+            <h1>Kalau aku cuma “just friend”,<br />aku mau berubah jadi your boyfriend</h1>
+            <button class="button button-primary" id="open-letter">Buka Surat</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PASSWORD -->
+      <section class="section section-password" id="section-password">
+        <div class="content-shell glass-card">
+          <p class="subtitle">Masukkan kode rahasia</p>
+          <div class="password-display" id="password-display">
+            <span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span>
+          </div>
+          <div class="password-dots" id="password-dots"></div>
+          <p class="password-message" id="password-message">Clue nya hari ini ehhee</p>
+          <div class="keypad" id="keypad"></div>
+        </div>
+      </section>
+
+      <!-- ENVELOPE -->
+      <section class="section section-envelope" id="section-envelope">
+        <div class="content-shell">
+          <button class="envelope-wrap button-link" id="envelope-wrap" type="button" aria-label="Buka amplop">
+            <div class="envelope">
+              <div class="flap"></div>
+            </div>
+            <p class="envelope-copy">Klik untuk membuka</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- LETTER -->
+      <section class="section section-letter" id="section-letter">
+        <div class="content-shell letter-shell">
+          <div class="letter-card">
+            <div class="letter-page">
+              <pre class="letter-text" id="letter-text"></pre>
+            </div>
+          </div>
+
+          <!-- LANGSUNG KE QUESTION -->
+          <button class="button button-primary" id="continue-to-question" hidden>
+            Coba Next 
+          </button>
+
+        </div>
+      </section>
+
+      <!-- QUESTION -->
+     <section class="section section-question" id="section-question">
+  <div class="content-shell question-shell">
+    <div class="question-card glass-card">
+
+      <div style="text-align:center; margin-bottom:10px;">
+        <span style="font-size:28px;">🌸</span>
+      </div>
+
+      <h2 style="text-align:center; line-height:1.4;">
+        mau jadi pacar acuu?
+      </h2>
+
+      <div class="question-buttons">
+        <button class="button button-primary" id="yes-button">iya ❤️</button>
+        <button class="button button-secondary" id="no-button">nggak</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+      <!-- SUCCESS -->
+      <section class="section section-success" id="section-success">
+        <div class="content-shell success-shell">
+          <div class="success-card">
+            <div class="success-hearts">❤️ ❤️ ❤️ ❤️ ❤️</div>
+            <h1>YEAY!!</h1>
+            <p>Sekarang kamu resmi jadi pacar aku ❤️</p>
+
+            <div class="countdown-shell">
+              <div class="countdown-item"><span id="days">00</span><small>Hari</small></div>
+              <div class="countdown-item"><span id="hours">00</span><small>Jam</small></div>
+              <div class="countdown-item"><span id="minutes">00</span><small>Menit</small></div>
+              <div class="countdown-item"><span id="seconds">00</span><small>Detik</small></div>
+            </div>
+
+            <p class="closing-copy">
+              Kalau suatu hari nanti kamu lupa seberapa berharganya kamu...<br />
+              buka website ini lagi ya. Karena alasan aku memilih kamu ga akan berubah ❤️
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>    
+
+<audio id="bgm" loop>
+  <source src="assets/audio/lagu.mp3" type="audio/mp3">
+</audio>
+
+  <script src="assets/js/particles.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/password.js"></script>
+  <script src="assets/js/envelope.js"></script>
+  <script src="assets/js/typewriter.js"></script>
+  <script src="assets/js/question.js"></script>
+  <script src="assets/js/success.js"></script>
+
+</body>
+</html>

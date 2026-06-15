@@ -1,0 +1,39 @@
+.question-card {
+  animation: fadeInUp 1s ease forwards;
+  background: linear-gradient(180deg, rgba(255, 248, 240, 0.14), rgba(255, 248, 240, 0.06));
+  border: 1px solid rgba(255, 248, 240, 0.2);
+  backdrop-filter: blur(16px);
+}
+
+#no-button {
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+#no-button:active {
+  transform: none;
+}
+
+.question-buttons .button {
+  min-width: 140px;
+}
+
+#yes-button {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+#yes-button:hover {
+  transform: scale(1.02);
+}
+
+#yes-button.active {
+  transform: scale(1.06);
+  box-shadow: 0 24px 65px rgba(201, 162, 39, 0.4);
+  background: linear-gradient(135deg, rgba(255, 232, 176, 0.95), rgba(201, 162, 39, 0.95));
+}
+
+.question-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}

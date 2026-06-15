@@ -1,0 +1,265 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= SECTION CENTER FIX ================= */
+
+.section-envelope {
+    width: 100%;
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at top, rgba(90,15,28,0.25), transparent 60%),
+        radial-gradient(circle at bottom, rgba(0,0,0,0.6), transparent 60%),
+        #0b0507;
+}
+
+/* ================= WRAP CENTER LOCK ================= */
+
+.envelope-wrap {
+    width: min(420px, 90vw);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    position: relative;
+
+    margin: 0 auto;
+
+    z-index: 100;
+}
+
+/* ================= BUTTON ================= */
+
+.button-link {
+    all: unset;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    cursor: pointer;
+}
+
+/* ================= ENVELOPE ================= */
+
+.envelope {
+    position: relative;
+
+    width: min(360px, 85vw);
+    aspect-ratio: 320 / 210;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(145deg, #631526 0%, #3B0812 100%);
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.35),
+        0 40px 90px rgba(0,0,0,.25),
+        inset 0 1px 0 rgba(255,248,240,.08);
+
+    overflow: hidden;
+
+    perspective: 1000px;
+
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+/* hover */
+.envelope-wrap:hover .envelope {
+    transform: translateY(-6px);
+    box-shadow: 0 35px 80px rgba(0,0,0,.45);
+}
+
+/* ================= INNER ================= */
+
+.flap,
+.body,
+.letter-peek {
+    position: absolute;
+}
+
+/* ================= FLAP REAL ================= */
+
+.flap {
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 60%;
+
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,248,240,.22),
+            rgba(255,248,240,.06)
+        );
+
+    border-bottom: 1px solid rgba(255,255,255,.10);
+
+    transform-origin: top center;
+
+    z-index: 3;
+
+    backface-visibility: hidden;
+}
+
+/* ================= BODY (POCKET) ================= */
+
+.body {
+    top: 42%;
+    left: 6%;
+    right: 6%;
+    bottom: 6%;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,248,240,.12),
+            rgba(255,248,240,.05)
+        );
+
+    border: 1px solid rgba(255,248,240,.12);
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 100%,
+        0 100%,
+        50% 60%
+    );
+}
+
+/* ================= LETTER ================= */
+
+.letter-peek {
+    top: 42%;
+    left: 12%;
+    right: 12%;
+    bottom: 12%;
+
+    border-radius: 12px;
+
+    background:
+        radial-gradient(circle at top left, rgba(255,248,240,.15), transparent 50%),
+        linear-gradient(180deg, #3B0812 0%, #5A0F1C 40%, rgba(255,248,240,.92) 100%);
+
+    transform: translateY(18px);
+
+    z-index: 2;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,.18);
+}
+
+/* ================= TEXT ================= */
+
+.envelope-copy {
+    margin-top: 24px;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    color: #FFF8F0;
+
+    letter-spacing: .05em;
+
+    animation: pulseText 2s infinite;
+}
+
+/* ================= OPEN STATE ================= */
+
+.envelope.open .flap {
+    animation: openFlap 1s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.envelope.open .letter-peek {
+    animation: raiseLetter 1s ease-in-out .25s forwards;
+}
+
+/* ================= FLAP ANIMATION ================= */
+
+@keyframes openFlap {
+    0% {
+        transform: rotateX(0deg);
+    }
+
+    30% {
+        transform: rotateX(-70deg) scaleY(0.98);
+    }
+
+    55% {
+        transform: rotateX(-120deg) scaleY(0.92);
+    }
+
+    75% {
+        transform: rotateX(-155deg) scaleY(0.88);
+    }
+
+    100% {
+        transform: rotateX(-170deg) scaleY(0.85);
+    }
+}
+
+/* ================= LETTER RISE ================= */
+
+@keyframes raiseLetter {
+    from {
+        transform: translateY(18px) scale(0.98);
+    }
+
+    to {
+        transform: translateY(-150px) scale(1);
+    }
+}
+
+/* ================= TEXT PULSE ================= */
+
+@keyframes pulseText {
+    0%, 100% {
+        opacity: .5;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+    .envelope {
+        width: min(320px, 88vw);
+    }
+
+    .envelope-copy {
+        font-size: .95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .envelope {
+        width: 90vw;
+    }
+
+    .envelope-copy {
+        font-size: .9rem;
+    }
+}

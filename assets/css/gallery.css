@@ -1,0 +1,27 @@
+.photo-card {
+  transition: transform 0.8s ease, background-image 0.8s ease, box-shadow 0.8s ease;
+  border-radius: 2rem;
+  box-shadow: 0 35px 80px rgba(0, 0, 0, 0.28);
+  background-size: cover;
+  background-position: center;
+}
+
+.photo-card.slide-left {
+  transform: translateX(-20px) rotate(-2deg);
+}
+
+.photo-card.slide-right {
+  transform: translateX(20px) rotate(-2deg);
+}
+
+.gallery-caption {
+  min-height: 3.5rem;
+  margin-top: 1.25rem;
+  color: rgba(255, 248, 240, 0.92);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.gallery-controls .button {
+  min-width: 140px;
+}
